@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Contrato - Rick e Bombom</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gerador de Contrato - Rick e Bombom</h1>
+            <p>Preencha os dados abaixo para gerar o contrato em PDF</p>
+        </header>
+
+        <form id="contratoForm">
+            <fieldset>
+                <legend>Dados do Contratante</legend>
+
+                <div class="form-group">
+                    <label for="tipo_contratante">Tipo de Contratante *</label>
+                    <select id="tipo_contratante" name="tipo_contratante" required>
+                        <option value="fisica">Pessoa Física</option>
+                        <option value="juridica">Pessoa Jurídica</option>
+                    </select>
+                </div>
+
+                <div class="form-group pessoa-fisica">
+                    <label for="nome_contratante">Nome Completo *</label>
+                    <input type="text" id="nome_contratante" name="nome_contratante" required>
+                </div>
+
+                <div class="form-group pessoa-juridica hidden">
+                    <label for="razao_social">Razão Social *</label>
+                    <input type="text" id="razao_social" name="razao_social">
+                </div>
+
+                <div class="form-row pessoa-fisica">
+                    <div class="form-group">
+                        <label for="cpf">CPF *</label>
+                        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rg">RG *</label>
+                        <input type="text" id="rg" name="rg" required>
+                    </div>
+                </div>
+
+                <div class="form-group pessoa-juridica hidden">
+                    <label for="cnpj">CNPJ *</label>
+                    <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00">
+                </div>
+
+                <div class="form-group">
+                    <label for="endereco">Endereço *</label>
+                    <input type="text" id="endereco" name="endereco" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bairro">Bairro *</label>
+                        <input type="text" id="bairro" name="bairro" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cep_contratante">CEP *</label>
+                        <input type="text" id="cep_contratante" name="cep_contratante" placeholder="00000-000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cidade_contratante">Cidade/Estado *</label>
+                    <input type="text" id="cidade_contratante" name="cidade_contratante" required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Dados do Evento</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="data_evento">Data do Evento *</label>
+                        <input type="text" id="data_evento" name="data_evento" placeholder="20/11/2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hora_passagem">Hora Passagem de Som *</label>
+                        <input type="text" id="hora_passagem" name="hora_passagem" placeholder="11:00" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hora_inicio">Hora Início Show *</label>
+                        <input type="text" id="hora_inicio" name="hora_inicio" placeholder="13:00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duracao">Duração *</label>
+                        <input type="text" id="duracao" name="duracao" value="3 (três)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="local_evento">Local do Evento *</label>
+                    <input type="text" id="local_evento" name="local_evento" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cidade_evento">Cidade do Evento *</label>
+                    <input type="text" id="cidade_evento" name="cidade_evento" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="formacao">Plano / Formação da Banda *</label>
+                    <select id="formacao" name="formacao" required>
+                        <option value="plano_bronze">PLANO BRONZE (2 vozes + violão)</option>
+                        <option value="plano_prata">PLANO PRATA (2 vozes + violão + contrabaixo + bateria + teclado)</option>
+                        <option value="plano_ouro">PLANO OURO (2 vozes + violão + contrabaixo + bateria + teclado + sax/sanfona + percussão + guitarra)</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Dados de Pagamento</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="valor">Valor (R$) *</label>
+                        <input type="text" id="valor" name="valor" value="1.400,00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="valor_extenso">Valor por Extenso *</label>
+                        <input type="text" id="valor_extenso" name="valor_extenso" value="mil e quatrocentos reais" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="parcelas">Parcelas *</label>
+                        <input type="text" id="parcelas" name="parcelas" value="10x (dez vezes)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forma_pagamento">Forma de Pagamento *</label>
+                        <input type="text" id="forma_pagamento" name="forma_pagamento" value="pix" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Data de Assinatura</legend>
+
+                <div class="form-group">
+                    <label for="data_assinatura">Data *</label>
+                    <input type="text" id="data_assinatura" name="data_assinatura" value="23 de março de 2026" required>
+                </div>
+            </fieldset>
+
+            <div class="button-group">
+                <button type="submit" class="btn-primary">Gerar e Baixar PDF</button>
+                <button type="reset" class="btn-secondary">Limpar Formulário</button>
+            </div>
+        </form>
+
+        <div id="statusMessage"></div>
+    </div>
+
+    <script>
+        const tipoContratante = document.getElementById('tipo_contratante');
+        const pessoaFisicaCampos = document.querySelectorAll('.pessoa-fisica');
+        const pessoaJuridicaCampos = document.querySelectorAll('.pessoa-juridica');
+        const nomeContratante = document.getElementById('nome_contratante');
+        const cpf = document.getElementById('cpf');
+        const rg = document.getElementById('rg');
+        const razaoSocial = document.getElementById('razao_social');
+        const cnpj = document.getElementById('cnpj');
+
+        function atualizarTipoContratante() {
+            const juridica = tipoContratante.value === 'juridica';
+
+            pessoaFisicaCampos.forEach((campo) => campo.classList.toggle('hidden', juridica));
+            pessoaJuridicaCampos.forEach((campo) => campo.classList.toggle('hidden', !juridica));
+
+            nomeContratante.required = !juridica;
+            cpf.required = !juridica;
+            rg.required = !juridica;
+            razaoSocial.required = juridica;
+            cnpj.required = juridica;
+        }
+
+        tipoContratante.addEventListener('change', atualizarTipoContratante);
+        document.getElementById('contratoForm').addEventListener('reset', () => {
+            setTimeout(atualizarTipoContratante, 0);
+        });
+        atualizarTipoContratante();
+
+        document.getElementById('contratoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.innerHTML = '<p class="loading">Gerando PDF...</p>';
+
+            const formData = new FormData(document.getElementById('contratoForm'));
+            const dados = Object.fromEntries(formData);
+
+            try {
+                const response = await fetch('/gerar-pdf', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `contrato_${new Date().getTime()}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(url);
+
+                    statusDiv.innerHTML = '<p class="success">PDF gerado com sucesso.</p>';
+                } else {
+                    const erro = await response.json();
+                    statusDiv.innerHTML = `<p class="error">Erro: ${erro.erro}</p>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<p class="error">Erro: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>
